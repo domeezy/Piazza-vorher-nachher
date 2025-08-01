@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Vorher-Nachher Schieberegler</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f4; }
+  .container { position: relative; width: 80%; max-width: 800px; margin: 50px auto; }
+  .img-container { position: relative; width: 100%; overflow: hidden; }
+  img { width: 100%; display: block; }
+  .overlay { position: absolute; top: 0; left: 0; width: 50%; overflow: hidden; }
+  .slider { position: absolute; top: 0; left: 50%; width: 4px; height: 100%; background: red; cursor: ew-resize; }
+</style>
+</head>
+<body>
+<h2>Vorher-Nachher: Minerva-Tempel</h2>
+<div class="container">
+  <div class="img-container">
+    <img src="modern.jpg" id="modern">
+    <div class="overlay" id="overlay">
+      <img src="historic.jpg" id="historic">
+    </div>
+    <div class="slider" id="slider"></div>
+  </div>
+</div>
+
+<script>
+const slider = document.getElementById("slider");
+const overlay = document.getElementById("overlay");
+const container = document.querySelector(".img-container");
+
+let isDown = false;
+
+slider.addEventListener("mousedown", () => isDown = true);
+window.addEventListener("mouseup", () => isDown = false);
+window.addEventListener("mousemove", (e) => {
+  if (!isDown) return;
+  let rect = container.getBoundingClientRect();
+  let x = e.clientX - rect.left;
+  if (x < 0) x = 0;
+  if (x > rect.width) x = rect.width;
+  overlay.style.width = x + "px";
+  slider.style.left = x + "px";
+});
+</script>
+</body>
+</html>
